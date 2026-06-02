@@ -5,7 +5,7 @@ resource "null_resource" "build_lambda" {
   }
 
   provisioner "local-exec" {
-    command = "docker run --rm -v ${path.module}/lambda:/var/task public.ecr.aws/sam/build-nodejs24.x:latest /bin/sh -c 'npm install --omit=dev'"
+    command = "docker run --rm --platform linux/amd64 -v ${path.module}/lambda:/var/task public.ecr.aws/sam/build-nodejs24.x:latest /bin/sh -c 'npm install --omit=dev'"
   }
 }
 
